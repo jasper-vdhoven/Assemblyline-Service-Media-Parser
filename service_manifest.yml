@@ -1,0 +1,27 @@
+name: MediaParser
+version: $SERVICE_TAG
+description: Parses video file formats with FFMPEG for metadata and interesting information.
+
+accepts: video/.*|audio/.*
+rejects: empty|metadata/.*
+
+stage: CORE
+category: Static Analysis
+file_required: true
+timeout: 60
+enabled: false
+privileged: false
+
+heuristics:
+  - heur_id: 1
+    name: Media File Contains Invalid Data
+    score: 100
+    filetype: video/.*|audio/.*
+    description: >-
+      FFMPEG's ffprobe found invalid data when attempting to process the supplied media file. This can be because
+      the file is corrupted, contains malicious data or FFMPEG interpreted the data incorrectly.
+
+docker_config:
+  image: ${REGISTRY}/assemblyline-service-media-parser:$SERVICE_TAG
+  cpu_cores: 1.0
+  ram_mb: 1024
